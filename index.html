@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kato14</title>
+<meta name="description" content="Kato14 – Kodi, Addons und Entwicklung">
+<meta name="theme-color" content="#050914">
+<style>
+:root{
+  --black:#02040a;
+  --navy:#07122b;
+  --navy2:#0b1f4d;
+  --blue:#3a7bd5;
+  --ice:#8fb8ff;
+  --text:#e8eefc;
+  --muted:#8e9bb8;
+  --line:rgba(120,160,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#050d22}
+body{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(58,123,213,.28),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(11,31,77,.75),transparent 60%),
+    linear-gradient(180deg,var(--black) 0%,var(--navy) 60%,#050d22 100%);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,92%);margin:0 auto}
 
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(2,4,10,.65);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:700;letter-spacing:.04em;font-size:1.1rem}
+.logo span{color:var(--blue)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a.l{padding:8px 14px;border-radius:999px;color:var(--muted);font-size:.92rem;transition:.2s}
+nav a.l:hover,nav a.l:focus-visible{color:var(--text);background:rgba(58,123,213,.18);outline:none}
+
+header.hero{padding:110px 0 90px;text-align:center;position:relative}
+.badge{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ice);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(58,123,213,.08)}
+h1{font-size:clamp(3rem,10vw,6.2rem);font-weight:800;letter-spacing:-.02em;margin:22px 0 14px;line-height:1.02;
+   background:linear-gradient(180deg,#ffffff 20%,#7fa9ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:0 auto;color:var(--muted);font-size:1.12rem}
+.cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 26px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s;border:1px solid transparent}
+.btn.p{background:linear-gradient(135deg,#2f6bc4,#3a7bd5);box-shadow:0 8px 30px rgba(58,123,213,.35)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(58,123,213,.5)}
+.btn.s{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+.btn.s:hover{background:rgba(58,123,213,.15);border-color:rgba(120,160,255,.4)}
+.btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+section{padding:70px 0}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.sec-h i{width:34px;height:3px;background:var(--blue);border-radius:3px;display:block}
+.sec-h h2{font-size:1.9rem;font-weight:700}
+.lead{color:var(--muted);max-width:640px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{padding:24px;border-radius:16px;background:linear-gradient(160deg,rgba(15,36,84,.55),rgba(4,9,22,.8));border:1px solid var(--line);transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(120,160,255,.45);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(58,123,213,.2)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(58,123,213,.16);color:var(--ice);margin-bottom:14px}
+.card svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(58,123,213,.08);color:var(--ice);font-size:.82rem}
+
+hr.sep{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+footer{margin-top:auto;padding:46px 0 40px;text-align:center;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(2,4,10,.9))}
+footer .team{font-size:1.25rem;font-weight:700;letter-spacing:.03em}
+footer .team span{color:var(--blue)}
+footer small{display:block;margin-top:8px;color:var(--muted);font-size:.82rem}
+
+@media(max-width:640px){
+  nav ul{gap:0}nav a.l{padding:8px 9px;font-size:.85rem}
+  header.hero{padding:70px 0 60px}
+  section{padding:50px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Kato<span>14</span></a>
+    <ul>
+      <li><a class="l" href="#kodi">Kodi</a></li>
+      <li><a class="l" href="#addons">Addons</a></li>
+      <li><a class="l" href="#entwicklung">Entwicklung</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge">Willkommen</span>
+    <h1>Kato14</h1>
+    <p>Kodi, Addons und Entwicklung – an einem Ort vorgestellt.</p>
+    <div class="cta">
+      <a class="btn p" href="#kodi">Entdecken</a>
+      <a class="btn s" href="https://github.com/Kato14" target="_blank" rel="noopener">GitHub-Profil</a>
+    </div>
+  </div>
+</header>
+
+<hr class="sep">
+
+<section id="kodi">
+  <div class="wrap">
+    <div class="sec-h"><i></i><h2>Kodi</h2></div>
+    <p class="lead">Das Mediacenter, um das sich alles dreht: Filme, Serien, Live-TV und Musik auf dem Fernseher, auf dem Handy oder am PC.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Mediacenter</h3>
+        <p>Eigene Mediathek ordnen und auf allen Geräten bequem mit der Fernbedienung bedienen.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Skins &amp; Builds</h3>
+        <p>Das Aussehen von Kodi anpassen: Farben, Menüs und Ansichten nach eigenem Geschmack.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+        <h3>Live-TV &amp; Streams</h3>
+        <p>Fernsehen mit Programmführer und Wiedergabe von eigenen, rechtmäßigen Quellen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section id="addons">
+  <div class="wrap">
+    <div class="sec-h"><i></i><h2>Addons</h2></div>
+    <p class="lead">Erweiterungen, die Kodi um neue Fähigkeiten ergänzen – von praktischen Helfern bis zu ganzen Oberflächen.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg></div>
+        <h3>Video-Addons</h3>
+        <p>Inhalte und Mediatheken direkt in Kodi öffnen, durchsuchen und abspielen.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>Programm-Addons</h3>
+        <p>Werkzeuge, Assistenten und Skripte, die Einrichtung und Pflege einfacher machen.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg></div>
+        <h3>Repositories</h3>
+        <p>Addons gesammelt an einem Ort: installieren, aktuell halten und aktualisieren.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section id="entwicklung">
+  <div class="wrap">
+    <div class="sec-h"><i></i><h2>Entwicklung</h2></div>
+    <p class="lead">Ideen werden zu Code: kleine Werkzeuge, Seiten und Addons, offen auf GitHub gepflegt.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Python</h3>
+        <p>Die Sprache hinter Kodi-Addons – für Logik, Daten und Wiedergabe.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
+        <h3>HTML &amp; Web</h3>
+        <p>Schlanke Seiten und Oberflächen, die direkt auf GitHub Pages laufen.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 2-12 4.5"/></svg></div>
+        <h3>GitHub</h3>
+        <p>Projekte versioniert, nachvollziehbar und für alle einsehbar.</p>
+      </div>
+    </div>
+    <div class="tags" style="margin-top:26px">
+      <span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Kodi</span><span class="tag">GitHub Pages</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="team">Team IT('s) <span>Possible</span></div>
+    <small>&copy; <span id="y">2026</span> Kato14</small>
+  </div>
+</footer>
+
+<script>
+document.getElementById("y").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
